@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenScout — Sentry-traced Solana token scout agent (demo)</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1220;color:#e8eaf2;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:2rem;margin:.2em 0} h2{margin-top:2em;border-bottom:1px solid #2a2f4a;padding-bottom:.3em}
+  a{color:#8ab4ff} .sub{color:#aab0c8}
+  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
+  th,td{border:1px solid #2a2f4a;padding:8px 10px;text-align:left} th{background:#1a1e33}
+  code{background:#1a1e33;padding:2px 6px;border-radius:4px;font-size:.9em;word-break:break-all}
+  pre{background:#141830;border:1px solid #2a2f4a;border-radius:8px;padding:16px;overflow-x:auto}
+  .bar-row{display:grid;grid-template-columns:190px 1fr 150px;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
+  .bar{height:18px;border-radius:4px;background:#5b6ee1;min-width:3px}
+  .bar.tool{background:#2fa36b}.bar.bad{background:#d9534f}
+  .card{background:#171b30;border:1px solid #2a2f4a;border-radius:10px;padding:16px 20px;margin:1em 0}
+  .big{font-size:1.6rem;font-weight:700}
+  @media(max-width:640px){.bar-row{grid-template-columns:120px 1fr 90px}}
+</style>
+</head>
+<body>
+<main>
+<h1>🔭 TokenScout</h1>
+<p class="sub">A small ReAct-style Solana token scout agent, traced with
+<a href="https://dev.to/challenges/sentry-2026-12-02">Sentry Agent Tracing</a>.
+Give it a mint address; it checks trading pairs (DexScreener), safety (RugCheck)
+and SOL price (CoinGecko), then verdicts <strong>LOOK / WATCH / SKIP</strong> with reasons.</p>
+<p class="sub">This page is the working demo link for the challenge entry: it replays the
+agent's real traced runs (10–12 Dec 2026) from the run logs in the repo.
+Model: <code>z-ai/glm-5.3-flash</code> via NVIDIA NIM free tier ($0/run).
+Tracing: <code>sentry-sdk</code> 3.0.2 + <code>OpenAIIntegration</code> —
+one <code>gen_ai.invoke_agent</code> span per run, <code>gen_ai.chat</code> per model call,
+<code>gen_ai.execute_tool</code> per tool call.</p>
+
+<h2>Traced runs sent to Sentry (12 Dec 2026, UTC)</h2>
+<table>
+<tr><th>Run</th><th>Sentry trace ID</th><th>Duration</th><th>Tokens</th><th>Verdict</th></tr>
+<tr><td>BONK 02:32</td><td><code>ef1d297c270147dd992b9907e335755e</code></td><td>102.77 s</td><td>2,469</td><td>WATCH</td></tr>
+<tr><td>WIF 02:34</td><td><code>57fba8bdc1f24466ad29fe4cc06da8bb</code></td><td>10.68 s</td><td>1,571</td><td>SKIP (empty tool data)</td></tr>
+<tr><td>USDC 02:35</td><td><code>1eaeea07ad1542f3b947f1b32dbc290a</code></td><td>114.57 s</td><td>2,366</td><td>SKIP</td></tr>
+</table>
+
+<h2>Span waterfall — BONK traced run (102.77 s)</h2>
+<div class="bar-row"><span>gen_ai.chat #1 (pick tools)</span><div class="bar" style="width:44%"></div><span>45.11 s · 444→181 tok</span></div>
+<div class="bar-row"><span>execute_tool token_overview</span><div class="bar tool" style="width:2%"></div><span>1.26 s · 1,560 B</span></div>
+<div class="bar-row"><span>execute_tool safety_report</span><div class="bar tool" style="width:4%"></div><span>3.68 s · 2,552,643 B fetched / 848 chars fed</span></div>
+<div class="bar-row"><span>gen_ai.chat #2 (verdict)</span><div class="bar" style="width:51%"></div><span>52.34 s · 1,159→685 tok</span></div>
+<p><strong>Verdict: WATCH</strong> — BONK, established large-cap memecoin. RugCheck 7/100,
+no mint/freeze authority, 2.13M holders; flags: mutable metadata, ~26% in top-3 wallets,
+1 insider network (48 linked wallets). ~$168M mcap, sell pressure outweighs buys.</p>
+
+<h2>What the traces caught: 2.55 MB of wasted tokens</h2>
+<p>Before the fix, the agent fed raw RugCheck output to the model. For BONK that report is
+<strong>2,552,840 bytes</strong>; a 12,000-char cap kept mostly holder-list noise and the
+verdict prompt ballooned to <strong>7,844 tokens</strong>, while the fields that matter
+(insider networks, liquidity) were truncated away. The trace made it obvious:
+a <code>gen_ai.execute_tool</code> span with 2.55 MB output, immediately followed by a
+<code>gen_ai.chat</code> span with a 7,844-token prompt.</p>
+<div class="card">
+<p><span class="big">7,844 → 1,159</span> verdict-prompt tokens after summarizing tool output first (−85%)<br>
+<span class="big">9,100 → 2,469</span> total tokens per BONK run (−73%)<br>
+<span class="big">13,560 → 1,089</span> tool-output characters fed to the model (−92%)</p>
+<p>The verdict also got <em>better</em>: LOOK → WATCH, because the summarizer surfaced the
+insider-network signal the old truncation had buried.</p>
+</div>
+
+<h2>All real runs</h2>
+<table>
+<tr><th>Run (Dec 2026)</th><th>Duration</th><th>Tokens</th><th>Verdict-call prompt</th><th>Verdict</th></tr>
+<tr><td>wSOL smoke, 10th</td><td>499.11 s</td><td>2,901</td><td>1,888</td><td>SKIP</td></tr>
+<tr><td>BONK before fix, 10th</td><td>326.15 s</td><td>9,100</td><td>7,844</td><td>LOOK</td></tr>
+<tr><td>BONK after fix, 10th</td><td>159.53 s</td><td>2,562</td><td>1,226</td><td>WATCH</td></tr>
+<tr><td>Fresh pump.fun mint, 10th</td><td>686.92 s</td><td>2,144</td><td>1,096</td><td>WATCH</td></tr>
+<tr><td>BONK traced, 12th</td><td>102.77 s</td><td>2,469</td><td>1,159</td><td>WATCH</td></tr>
+<tr><td>WIF traced, 12th</td><td>10.68 s</td><td>1,571</td><td>714</td><td>SKIP</td></tr>
+<tr><td>USDC traced, 12th</td><td>114.57 s</td><td>2,366</td><td>1,321</td><td>SKIP</td></tr>
+</table>
+<p class="sub">Honest caveat: model latency varies a lot on the free NIM tier (call #1 ranged
+81.64–614.74 s with the same ~444-token prompt), so the fix is <em>not</em> claimed to make
+the model faster. The token reduction is the fix's effect.</p>
+
+<h2>Run it yourself</h2>
+<pre>git clone https://github.com/putra-123-beep/token-scout
+cd token-scout
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+export NIM_API_KEY="nvapi-..."          # free NVIDIA NIM key
+export SENTRY_DSN="https://...@o...ingest.sentry.io/..."   # optional, enables tracing
+.venv/bin/python scout_agent.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 bonk</pre>
+<p>Code + full run logs: <a href="https://github.com/putra-123-beep/token-scout">github.com/putra-123-beep/token-scout</a></p>
+</main>
+</body>
+</html>

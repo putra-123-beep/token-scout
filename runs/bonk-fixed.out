@@ -1,0 +1,23 @@
+{
+  "label": "bonk-fixed",
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "duration_s": 159.53,
+  "model_calls": 2,
+  "tool_calls": 2,
+  "total_tokens": 2562,
+  "tool_output_bytes": 2555715,
+  "cost_usd": 0.0,
+  "cost_note": "NVIDIA NIM GLM-5.3-flash free tier",
+  "sentry_dsn_set": false,
+  "verdict": "**Verdict: WATCH** \u2014 interesting, but wait for better momentum.\n\n**Safety (strong):** RugCheck score 7/100, not rugged, no mint or freeze authority, 2.1M holders. Only warning: mutable metadata. One insider network flagged (48 graph insiders) and top 3 wallets hold ~26% \u2014 worth monitoring, not alarming for an established token.\n\n**Market (mixed):** ~$169M market cap, $3.8M total liquidity across 1,286 markets ($186K on the top Orca pair). Price +1.1% in 24h, but flow is negative: 5,604 sells vs 3,726 buys, and volume ($158K) is thin relative to cap.\n\n**Bottom line:** This is a mature, low-rug-risk token, not a fresh opportunity. Momentum is flat-to-soft with sellers dominating. Revisit if buy pressure and volume pick up."
+}
+
+--- VERDICT ---
+**Verdict: WATCH** — interesting, but wait for better momentum.
+
+**Safety (strong):** RugCheck score 7/100, not rugged, no mint or freeze authority, 2.1M holders. Only warning: mutable metadata. One insider network flagged (48 graph insiders) and top 3 wallets hold ~26% — worth monitoring, not alarming for an established token.
+
+**Market (mixed):** ~$169M market cap, $3.8M total liquidity across 1,286 markets ($186K on the top Orca pair). Price +1.1% in 24h, but flow is negative: 5,604 sells vs 3,726 buys, and volume ($158K) is thin relative to cap.
+
+**Bottom line:** This is a mature, low-rug-risk token, not a fresh opportunity. Momentum is flat-to-soft with sellers dominating. Revisit if buy pressure and volume pick up.
+EXIT=0

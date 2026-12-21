@@ -1,0 +1,2 @@
+sentry-sdk==3.0.2
+openai==3.66.0

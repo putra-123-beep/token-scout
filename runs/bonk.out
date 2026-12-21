@@ -1,0 +1,33 @@
+{
+  "label": "bonk",
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "duration_s": 326.15,
+  "model_calls": 2,
+  "tool_calls": 2,
+  "total_tokens": 9100,
+  "tool_output_bytes": 2554400,
+  "cost_usd": 0.0,
+  "cost_note": "NVIDIA NIM GLM-5.3-flash free tier",
+  "sentry_dsn_set": false,
+  "verdict": "## Verdict: LOOK \ud83d\udc40\n\nThis is **Bonk (BONK)** \u2014 an established Solana meme coin, not a fresh launch.\n\n**Safety (strong):**\n- \u2705 Mint authority revoked, freeze authority revoked\n- \u2705 RugCheck normalized risk score: **7/100** (low)\n- \u26a0\ufe0f Only notable risk: mutable metadata (owner can edit token info)\n- Top holders are dispersed (10.6%, 9.5%, 6.1%) \u2014 no single whale dominance; liquidity is locked/vested via Jupiter, Raydium, and Streamflow\n\n**Market:**\n- Liquidity: **$186K** on the main Orca SOL pair; $158K daily volume\n- Price: $0.0000019, **+1.04%** (24h), +0.57% (1h) \u2014 flat, not pumping\n- Market cap ~$169M; ~9,300 trades/24h\n- Slight sell pressure: 5,570 sells vs 3,725 buys in 24h\n\n**Bottom line:** Legit, low rug risk, but momentum is quiet. Worth a closer look if you want exposure to a blue-chip meme coin \u2014 not a moonshot play."
+}
+
+--- VERDICT ---
+## Verdict: LOOK 👀
+
+This is **Bonk (BONK)** — an established Solana meme coin, not a fresh launch.
+
+**Safety (strong):**
+- ✅ Mint authority revoked, freeze authority revoked
+- ✅ RugCheck normalized risk score: **7/100** (low)
+- ⚠️ Only notable risk: mutable metadata (owner can edit token info)
+- Top holders are dispersed (10.6%, 9.5%, 6.1%) — no single whale dominance; liquidity is locked/vested via Jupiter, Raydium, and Streamflow
+
+**Market:**
+- Liquidity: **$186K** on the main Orca SOL pair; $158K daily volume
+- Price: $0.0000019, **+1.04%** (24h), +0.57% (1h) — flat, not pumping
+- Market cap ~$169M; ~9,300 trades/24h
+- Slight sell pressure: 5,570 sells vs 3,725 buys in 24h
+
+**Bottom line:** Legit, low rug risk, but momentum is quiet. Worth a closer look if you want exposure to a blue-chip meme coin — not a moonshot play.
+EXIT=0

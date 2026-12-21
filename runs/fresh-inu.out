@@ -1,0 +1,27 @@
+{
+  "label": "fresh-inu",
+  "mint": "xG664DgUrE1HKHmVD8pzaxZnfoWzDKsw98CMnw7pump",
+  "duration_s": 686.92,
+  "model_calls": 2,
+  "tool_calls": 2,
+  "total_tokens": 2144,
+  "tool_output_bytes": 11191,
+  "cost_usd": 0.0,
+  "cost_note": "NVIDIA NIM GLM-5.3-flash free tier",
+  "sentry_dsn_set": false,
+  "verdict": "**Verdict: WATCH** \u23f3\n\n**The good:** Clean safety report \u2014 risk score 1/100, no mint or freeze authority, no flagged risks, no insider networks detected. 1,062 holders and healthy buy pressure (733 buys vs 513 sells).\n\n**The concerns:**\n- **Liquidity is tiny:** only ~$19K on a single PumpSwap pair. Even modest sells would move price hard.\n- **Micro-cap:** $55K market cap \u2014 this is a fresh Pump.Fun launch.\n- **Holder concentration:** one wallet controls **20.4%** of supply. If they dump, it's over.\n- The +20% gain all happened in the last hour \u2014 likely a fresh pump, not sustained momentum.\n\n**Bottom line:** No scam signals, but too thin and too concentrated to commit time or capital yet. Revisit if liquidity grows past ~$100K and the top holder's stake dilutes."
+}
+
+--- VERDICT ---
+**Verdict: WATCH** ⏳
+
+**The good:** Clean safety report — risk score 1/100, no mint or freeze authority, no flagged risks, no insider networks detected. 1,062 holders and healthy buy pressure (733 buys vs 513 sells).
+
+**The concerns:**
+- **Liquidity is tiny:** only ~$19K on a single PumpSwap pair. Even modest sells would move price hard.
+- **Micro-cap:** $55K market cap — this is a fresh Pump.Fun launch.
+- **Holder concentration:** one wallet controls **20.4%** of supply. If they dump, it's over.
+- The +20% gain all happened in the last hour — likely a fresh pump, not sustained momentum.
+
+**Bottom line:** No scam signals, but too thin and too concentrated to commit time or capital yet. Revisit if liquidity grows past ~$100K and the top holder's stake dilutes.
+EXIT=0
